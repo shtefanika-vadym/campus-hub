@@ -1,3 +1,46 @@
+:root {
+  --fundal: #f8fafc;
+  --text: #333333;
+  --text-secundar: #475569;
+  --suprafata: #ffffff;
+  --suprafata-secundara: #f1f5f9;
+  --bordura: #e2e8f0;
+}
+
+body.intunecat {
+  --fundal: #111827;
+  --text: #f9fafb;
+  --text-secundar: #cbd5e1;
+  --suprafata: #1f2937;
+  --suprafata-secundara: #374151;
+  --bordura: #4b5563;
+}
+
+body {
+  color: var(--text);
+  background-color: var(--fundal);
+}
+
+.header,
+.card {
+  background-color: var(--suprafata);
+  border-color: var(--bordura);
+}
+
+.signup-form {
+  background-color: var(--suprafata-secundara);
+}
+
+.evenimente h2,
+.card h3 {
+  color: var(--text);
+}
+
+#descriere,
+.card p {
+  color: var(--text-secundar);
+}
+
 /* Campus Hub · pagina Evenimente
    Aspectul de bază (antet, carduri, câmp, buton) vine din ../style.css.
    Aici sunt doar regulile care nu există acolo. */
