@@ -1,0 +1,385 @@
+// Campus Hub · sesiunea 25 · SCSS și npm
+// Fișierul stă în campus-hub, lângă style.css. Scrii sub fiecare bloc, în acest fișier.
+// Sass îl traduce în sesiunea-25.css: sass --watch sesiunea-25.scss sesiunea-25.css (Exercițiul 4).
+//
+// Exercițiile 1, 2 și 4 se fac în terminal, nu în fișier. Exercițiul 3 scrie prima regulă, de la zero.
+// Exercițiul 11 (TypeScript) se face într-un fișier nou, salut.ts, în campus-hub, nu în acest fișier.
+// De la Exercițiul 5, sub bloc găsești codul CSS din Campus Hub, comentat: îl decomentezi (Ctrl+/) și îl muți în interiorul părintelui.
+// Comentariile cu // nu apar în fișierul .css. Rezultatul se verifică în sesiunea-25.css și în pagina Campus Hub.
+
+$albastru: #b3cbff;
+
+// ===== Exercițiul 1 · GHIDAT · 1 min · Node și npm răspund =====
+//   CE FACI: Verifici în terminal că Node.js și npm sunt instalate.
+//   PAȘI:
+//   1. Deschide terminalul (Git Bash), ca la Git.
+//   2. Scrie node -v și apasă Enter: apare un număr de versiune.
+//   3. Scrie npm -v și apasă Enter: apare alt număr.
+//   OUTPUT AȘTEPTAT:
+//     node -v → v22.11.0
+//     npm -v → 10.9.0
+//     Numerele tale pot fi altele; important e să apară un număr.
+//   INDICIU: node -v → versiunea lui Node.js · npm -v → versiunea lui npm; v vine de la
+//     version · dacă terminalul spune „command not found”, închide-l și deschide-l din nou,
+//     apoi spune-i trainerului.
+//   GREȘEALĂ FRECVENTĂ: Scrii node-v, fără spațiu: terminalul nu găsește nicio comandă cu
+//     numele acesta. Între node și -v trebuie spațiu.
+
+// ===== Exercițiul 2 · GHIDAT · 1 min · Instalează Sass =====
+//   CE FACI: Îi ceri lui npm să aducă Sass pe calculatorul tău și verifici că a ajuns.
+//   PAȘI:
+//   1. Scrie npm install -g sass și apasă Enter.
+//   2. Așteaptă până apare din nou semnul $ (durează câteva secunde).
+//   3. Scrie sass --version: apare un număr de versiune.
+//   OUTPUT AȘTEPTAT:
+//     Terminal: added 1 package
+//     sass --version → 1.89.2 (numărul tău poate fi altul)
+//   EXPLICAȚIE:
+//   - npm = Node Package Manager: programul care aduce de pe internet pachete, adică unelte
+//     făcute de alții. Sass e unul dintre ele.
+//   - -g vine de la global: pachetul se instalează pentru tot calculatorul, deci comanda sass
+//     merge din orice folder. Fără -g, pachetul stă doar într-un proiect.
+//   - În proiectele mari, Sass se instalează în proiect, nu global. Azi îl punem global, ca
+//     să nu avem nevoie de alt fișier de configurare.
+//   INDICIU: npm install -g sass → -g înseamnă global, pentru tot calculatorul · sass
+//     --version → întreabă ce versiune ai · dacă apare o eroare de permisiuni, spune-i
+//     trainerului.
+//   GREȘEALĂ FRECVENTĂ: Uiți -g: Sass se pune doar în folderul curent, iar sass --version
+//     spune că nu găsește comanda.
+
+// ===== Exercițiul 3 · GHIDAT · 3 min · Primul SCSS =====
+//   CE FACI: Scrii o regulă CSS obișnuită într-un fișier .scss și o treci prin Sass.
+//   PAȘI:
+//   1. În sesiunea-25.scss, sub acest bloc, scrie regula .logo cu font-size, font-weight și
+//      color.
+//   2. În terminal, în campus-hub, scrie sass sesiunea-25.scss sesiunea-25.css și apasă
+//      Enter.
+//   3. Deschide sesiunea-25.css: regula .logo e acolo, la fel ca în fișierul .scss.
+//   OUTPUT AȘTEPTAT:
+//     Apare fișierul sesiunea-25.css, lângă sesiunea-25.scss
+//     În el: regula .logo, cu aceleași trei proprietăți ca în .scss
+//   INDICIU: Orice CSS e deja SCSS · sass fisier.scss fisier.css → citește primul fișier și
+//     scrie al doilea · dacă Sass nu găsește fișierul, scrie pwd și ls ca să vezi unde ești.
+//   GREȘEALĂ FRECVENTĂ: Rulezi comanda în alt folder decât campus-hub: Sass spune că nu
+//     găsește sesiunea-25.scss. Folosește pwd și ls, apoi cd.
+
+.logo {
+  font-size: 18px;
+  font-weight: 400;
+  color: #2563eb;
+}
+
+// ===== Exercițiul 4 · GHIDAT · 2 min · Sass se uită după tine =====
+//   CE FACI: Pornești Sass cu --watch, ca să traducă singur de fiecare dată când salvezi
+//     fișierul .scss.
+//   PAȘI:
+//   1. În terminal scrie sass --watch sesiunea-25.scss sesiunea-25.css și lasă-l deschis.
+//   2. În sesiunea-25.scss schimbă culoarea lui .logo în #ef4444 și salvează.
+//   3. Uită-te în terminal: scrie singur Compiled. Deschide sesiunea-25.css: culoarea nouă e
+//      acolo.
+//   4. Lasă Sass pornit: îl folosești și la exercițiile următoare. Ctrl+C îl oprește la
+//      sfârșitul sesiunii.
+//   OUTPUT AȘTEPTAT:
+//     Terminal: Compiled sesiunea-25.scss to sesiunea-25.css. (după fiecare salvare)
+//     În sesiunea-25.css: .logo are color: #ef4444
+//   INDICIU: --watch → Sass stă pornit și urmărește fișierul · Ctrl+C → oprește un program
+//     care rulează în terminal · pentru alte comenzi deschide un al doilea terminal, cu
+//     semnul + din panou.
+//   GREȘEALĂ FRECVENTĂ: Scrii altă comandă în același terminal: Sass se oprește și fișierul
+//     .css nu se mai schimbă. Pentru alte comenzi folosește un terminal nou.
+
+// ===== Exercițiul 5 · GHIDAT · 2 min · Nesting: a în interiorul lui .nav-list =====
+//   CE FACI: Pui regula pentru a în interiorul lui .nav-list și vezi că Sass scrie același
+//     CSS ca înainte.
+//   PAȘI:
+//   1. Decomentează cele două reguli de sub bloc (le selectezi, apoi Ctrl+/).
+//   2. Mută conținutul regulii .nav-list a în interiorul lui .nav-list, ca regulă a { ... }.
+//   3. Șterge vechea regulă .nav-list a, salvează și deschide sesiunea-25.css.
+//   DATE DE PORNIRE: le găsești deja scrise sub acest bloc, comentate.
+//   OUTPUT AȘTEPTAT:
+//     În .css: .nav-list { display: flex; gap: 20px; align-items: center; }
+//     În .css: .nav-list a { color: #475569; font-size: 15px; font-weight: 500; }
+//   EXPLICAȚIE:
+//   - Nesting înseamnă că scrii o regulă în interiorul alteia. Sass lipește numele părintelui
+//     în fața selectorului din interior și scrie un CSS obișnuit, cu selectori lungi.
+//   - Browserul nu vede niciodată SCSS-ul: primește doar fișierul .css, deci pagina arată
+//     exact la fel ca înainte.
+//   INDICIU: Un selector scris în interiorul altuia primește în față numele părintelui · a în
+//     interiorul lui .nav-list devine .nav-list a · cu --watch pornit, rezultatul apare în
+//     .css imediat după salvare.
+//   GREȘEALĂ FRECVENTĂ: Lași și vechea regulă .nav-list a în afară: în .css apare de două
+//     ori, iar în .scss ai codul scris de două ori.
+
+.nav-list {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+
+  a {
+    color: #475569;
+    font-size: 15px;
+    font-weight: 500;
+  }
+}
+
+.nav-list a:hover {
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+// ===== Exercițiul 6 · GHIDAT · 2 min · Nesting: & pentru hover și ::after =====
+//   CE FACI: Pui :hover și ::after în interiorul lui .hero-title, cu & în față.
+//   PAȘI:
+//   1. Decomentează cele trei reguli de sub bloc.
+//   2. Mută regula :hover în interiorul lui .hero-title, scrisă &:hover { ... }.
+//   3. Fă la fel cu ::after: &::after { ... }, apoi șterge vechile reguli.
+//   4. Salvează și verifică în .css: apar .hero-title:hover și .hero-title::after.
+//   DATE DE PORNIRE: le găsești deja scrise sub acest bloc, comentate.
+//   OUTPUT AȘTEPTAT:
+//     În .css: .hero-title { font-size: 2rem; font-weight: 700; color: #1e293b; margin: 10px 0; }
+//     În .css: .hero-title:hover { color: #2563eb; }
+//     În .css: .hero-title::after { content: " 🎓"; }
+//   INDICIU: & înseamnă „eu, părintele” · Sass pune în locul lui & numele regulii de afară ·
+//     fără & ar apărea un spațiu între părinte și :hover.
+//   GREȘEALĂ FRECVENTĂ: Scrii :hover fără &: Sass îl citește ca .hero-title :hover, cu
+//     spațiu, adică un element din titlu, nu titlul. Hover-ul nu mai merge.
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 10px 0;
+
+  &:hover {
+    color: #2563eb;
+  }
+
+  &::after {
+    content: " 🎓";
+  }
+}
+
+// .hero-title:hover {
+//   color: #2563eb;
+// }
+
+// .hero-title::after {
+//   content: " 🎓";
+// }
+
+// ===== Exercițiul 7 · SINGUR · 2 min · Nesting: cardul =====
+//   CE FACI: Cele patru reguli ale cardului devin una singură, cu .card scris o dată.
+//   PAȘI:
+//   1. Decomentează cele patru reguli de sub bloc.
+//   2. Mută h3 și p în interiorul lui .card.
+//   3. Mută :hover în interiorul lui .card, ca &:hover.
+//   4. Șterge vechile reguli, salvează și verifică în .css cei patru selectori.
+//   DATE DE PORNIRE: le găsești deja scrise sub acest bloc, comentate.
+//   OUTPUT AȘTEPTAT:
+//     În .css: .card { … }
+//     În .css: .card h3 { font-size: 18px; color: #1e293b; }
+//     În .css: .card p { color: #64748b; font-size: 14px; }
+//     În .css: .card:hover { box-shadow: 0 10px 24px blue; }
+//   INDICIU: Descendent (h3, p): îl scrii direct în interior · stare (:hover): îl scrii cu &
+//     în față · în .css trebuie să rămână .card, .card h3, .card p și .card:hover.
+//   GREȘEALĂ FRECVENTĂ: Scrii h3 în afara acoladelor lui .card: Sass îl scrie ca h3 simplu,
+//     nu .card h3, și toate titlurile paginii se schimbă.
+
+// .card {
+//   border-radius: 10px;
+//   padding: 20px;
+// }
+
+// .card h3 {
+//   font-size: 18px;
+//   color: #1e293b;
+// }
+
+// .card p {
+//   color: #64748b;
+//   font-size: 14px;
+// }
+
+// .card:hover {
+//   box-shadow: 0 10px 24px blue;
+// }
+
+.card {
+  border-radius: 10px;
+  padding: 20px;
+
+  h3 {
+    font-size: 18px;
+    color: #1e293b;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  &:hover {
+    box-shadow: 0 10px 24px blue;
+  }
+}
+
+// ===== Exercițiul 8 · SINGUR · 2 min · Nesting: tabelul =====
+//   CE FACI: Regulile tabelului devin una singură, cu .schedule-table scris o dată.
+//   PAȘI:
+//   1. Decomentează cele patru reguli de sub bloc.
+//   2. Mută th și td în interiorul lui .schedule-table.
+//   3. Mută tbody tr:nth-child(even) în interior, fără & în față.
+//   4. Șterge vechile reguli, salvează și verifică selectorii în .css.
+//   DATE DE PORNIRE: le găsești deja scrise sub acest bloc, comentate.
+//   OUTPUT AȘTEPTAT:
+//     În .css: .schedule-table { … }
+//     În .css: .schedule-table th { … } și .schedule-table td { … }
+//     În .css: .schedule-table tbody tr:nth-child(even) { background-color: #f8fafc; }
+//   INDICIU: Un selector cu mai multe cuvinte (tbody tr:nth-child(even)) se scrie în interior
+//     exact așa, ca un descendent · & se pune doar când te lipești direct de părinte (:hover,
+//     ::after).
+//   GREȘEALĂ FRECVENTĂ: Pui & în fața lui tbody: &tbody se lipește de .schedule-table și iese
+//     .schedule-tabletbody, un selector care nu există.
+
+// .schedule-table {
+//   border-collapse: collapse;
+//   width: 100%;
+// }
+//
+// .schedule-table th {
+//   background-color: #f8fafc;
+//   padding: 12px;
+// }
+//
+// .schedule-table td {
+//   padding: 12px;
+//   color: #334155;
+// }
+//
+// .schedule-table tbody tr:nth-child(even) {
+//   background-color: #f8fafc;
+// }
+
+// ===== Exercițiul 9 · GHIDAT · 2 min · Variabile: $albastru =====
+//   CE FACI: Albastrul scris de trei ori devine o variabilă, scrisă o singură dată.
+//   PAȘI:
+//   1. Decomentează cele trei reguli de sub bloc.
+//   2. Sus de tot scrie $albastru: #2563eb;
+//   3. Înlocuiește cele trei #2563eb cu $albastru. În .css culoarea rămâne #2563eb.
+//   4. Schimbă valoarea variabilei în #ef4444: toate cele trei locuri se schimbă.
+//   DATE DE PORNIRE: le găsești deja scrise sub acest bloc, comentate.
+//   OUTPUT AȘTEPTAT:
+//     În .css: .logo { color: #2563eb; }
+//     În .css: .btn-submit { background-color: #2563eb; color: #ffffff; }
+//     În .css: .hero-title:hover { color: #2563eb; }
+//     După ce schimbi variabila în #ef4444, toate trei devin #ef4444 în .css
+//   INDICIU: $ începe numele unei variabile SCSS · o definești o dată, sus, și o folosești
+//     oriunde cu același nume · în .css Sass scrie culoarea, nu variabila.
+//   GREȘEALĂ FRECVENTĂ: Uiți $ la folosire și scrii color: albastru;. Aceasta nu e o culoare,
+//     iar browserul ignoră linia.
+
+.logo {
+  color: $albastru;
+}
+
+.btn-submit {
+  background-color: $albastru;
+  color: #ffffff;
+}
+
+.hero-title:hover {
+  color: $albastru;
+}
+
+// ===== Exercițiul 10 · SINGUR · 2 min · Footerul, cu tot ce ai învățat =====
+//   CE FACI: Pui o variabilă pentru gri și scrii a în interiorul lui .footer-links.
+//   PAȘI:
+//   1. Decomentează cele trei reguli de sub bloc.
+//   2. Sus de tot scrie $gri: #64748b; și pune-l în loc de cele două culori.
+//   3. Mută a în interiorul lui .footer-links.
+//   4. Șterge vechea regulă și verifică în .css că selectorii rămân .footer, .footer-links și
+//      .footer-links a.
+//   DATE DE PORNIRE: le găsești deja scrise sub acest bloc, comentate.
+//   OUTPUT AȘTEPTAT:
+//     În .css: .footer { … color: #64748b; font-size: 14px; }
+//     În .css: .footer-links { display: flex; gap: 16px; }
+//     În .css: .footer-links a { color: #64748b; font-weight: 500; }
+//   EXPLICAȚIE:
+//   - Nesting-ul schimbă selectorul: .footer-links scris în interiorul lui .footer devine
+//     .footer .footer-links, adică un selector diferit. Aici vrem același CSS ca înainte,
+//     deci .footer-links rămâne în afară.
+//   INDICIU: Variabila: $gri: #64748b; sus de tot · a în interiorul lui .footer-links, fără
+//     &, cu spațiu implicit · .footer-links rămâne în afara lui .footer, ca în CSS-ul de
+//     acum.
+//   GREȘEALĂ FRECVENTĂ: Pui .footer-links în interiorul lui .footer: devine .footer
+//     .footer-links, alt selector decât cel de acum. Nesting-ul schimbă selectorul, nu doar
+//     felul în care scrii.
+
+// .footer {
+//   display: flex;
+//   justify-content: space-between;
+//   color: #64748b;
+//   font-size: 14px;
+// }
+//
+// .footer-links {
+//   display: flex;
+//   gap: 16px;
+// }
+//
+// .footer-links a {
+//   color: #64748b;
+//   font-weight: 500;
+// }
+
+// ===== Exercițiul 11 · GHIDAT · 2 min · Primul TypeScript =====
+//   CE FACI: Scrii un fișier .ts, îl treci prin tsc și vezi că iese un fișier .js care
+//     rulează.
+//   PAȘI:
+//   1. În campus-hub creează fișierul salut.ts și scrie în el cele două linii de mai jos.
+//   2. În terminal scrie tsc salut.ts: lângă salut.ts apare salut.js.
+//   3. Deschide salut.js: codul e același, cu o linie în plus sus, "use strict";.
+//   4. Rulează node salut.js: terminalul scrie Salut, Ana!
+//   OUTPUT AȘTEPTAT:
+//     Apare salut.js, lângă salut.ts
+//     În salut.js: aceleași două linii, cu "use strict"; deasupra
+//     node salut.js → Salut, Ana!
+//   EXPLICAȚIE:
+//   - TypeScript este JavaScript la care se adaugă tipuri, adică etichete care spun ce fel de
+//     valoare e în fiecare variabilă. Tipurile le învățăm sesiunea viitoare; azi pregătim
+//     doar unealta.
+//   - tsc vine din engleză: TypeScript Compiler, adică traducătorul din TypeScript în
+//     JavaScript. Browserul și Node citesc doar JavaScript, deci cineva trebuie să traducă,
+//     ca Sass pentru SCSS.
+//   - Fișierul de azi nu are niciun tip: e JavaScript obișnuit, iar tsc îl copiază aproape
+//     neschimbat. Orice JavaScript e deja TypeScript valid.
+//   - tsc --watch salut.ts face ca la Sass: stă pornit și traduce din nou la fiecare salvare.
+//     Îl oprești cu Ctrl+C.
+//   INDICIU: tsc salut.ts → citește fișierul .ts și scrie unul .js, la fel cum sass traduce
+//     .scss în .css · node salut.js → rulează fișierul JavaScript · pentru traducere automată
+//     la fiecare salvare: tsc --watch salut.ts.
+//   GREȘEALĂ FRECVENTĂ: Scrii tsc salut.js în loc de tsc salut.ts: tsc așteaptă fișierul .ts,
+//     cel pe care îl scrii tu, nu rezultatul.
+
+// ===== TEMĂ DE ACASĂ · Campus Hub, scris în SCSS =====
+//   CE FACI: Treci style.css din Campus Hub în SCSS, cu același rezultat în pagină.
+//   PAȘI:
+//   1. În campus-hub, copiază style.css și redenumește copia style.scss (din VS Code).
+//   2. Pornește sass --watch style.scss style.css: pagina trebuie să arate exact la fel.
+//   3. Pune în variabile culorile care se repetă: $albastru (#2563eb), $gri (#64748b) și
+//      $linie (#e2e8f0).
+//   4. Scrie în interior regulile .info-list li, .resources-section h2 și .resources-list li,
+//      fiecare în părintele lui.
+//   5. Trimite lucrul pe GitHub: branch sesiunea-25, Pull Request unit în main.
+//   OUTPUT AȘTEPTAT (exemplu):
+//     Pagina Campus Hub arată exact la fel ca înainte de schimbare
+//     În style.css: selectorii .info-list li, .resources-section h2 și .resources-list li sunt aceiași ca înainte
+//     În style.scss: fiecare culoare care se repeta apare acum o singură dată, într-o variabilă
+//   INDICIU: Revezi: sass --watch (Exercițiul 4), nesting (Exercițiile 5-8), variabile $
+//     (Exercițiile 9 și 10) · în style.css există #2563eb de 6 ori, #64748b de 4 ori și
+//     #e2e8f0 de 9 ori · nu muta un selector în interiorul altuia dacă în CSS-ul de acum e
+//     scris separat: nesting-ul schimbă selectorul.
+//   GREȘEALĂ FRECVENTĂ: Pui .resources-list în interiorul lui .resources-section: selectorul
+//     devine .resources-section .resources-list, diferit de cel de acum, iar stilul nu se mai
+//     aplică.
